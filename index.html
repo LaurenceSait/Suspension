@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suspension Systems — Level 2 Motor Vehicle</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f2f5;color:#1e293b;line-height:1.6;min-height:100vh;}
+.app{max-width:920px;margin:0 auto;padding:1.5rem 1rem 5rem;}
+
+/* Header */
+.header{border-radius:14px;padding:2rem 2rem 1.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1c2f1c 0%,#1a2a3a 60%,#2a1c3a 100%);border:1px solid #2d4a2d;}
+.header::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,#4ade80,#22d3ee,#818cf8);}
+.header h1{font-size:26px;font-weight:800;color:#4ade80;letter-spacing:-0.5px;margin-bottom:4px;}
+.header p{font-size:13px;color:#94a3b8;}
+.prev-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.prev-chip{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid;font-weight:600;}
+.c1{background:rgba(24,95,165,0.2);border-color:rgba(24,95,165,0.4);color:#93c5fd;}
+.c2{background:rgba(6,95,70,0.2);border-color:rgba(6,95,70,0.4);color:#6ee7b7;}
+.c3{background:rgba(109,40,217,0.2);border-color:rgba(109,40,217,0.4);color:#d8b4fe;}
+.c4{background:rgba(225,29,72,0.2);border-color:rgba(225,29,72,0.4);color:#fda4af;}
+.c5{background:rgba(74,222,128,0.2);border-color:rgba(74,222,128,0.4);color:#86efac;}
+.hbadges{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.hbadge{font-size:11px;padding:4px 12px;border-radius:20px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:#94a3b8;font-weight:600;}
+
+/* Nav */
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.nav-btn{padding:8px 13px;border:1.5px solid #d1d5db;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;background:white;color:#64748b;transition:all 0.15s;}
+.nav-btn:hover{border-color:#4ade80;color:#16a34a;}
+.nav-btn.active{background:#16a34a;border-color:#16a34a;color:white;}
+
+/* Sections */
+.section{display:none;}.section.active{display:block;}
+.section-title{font-size:20px;font-weight:800;color:#1e293b;margin-bottom:6px;}
+.section-intro{font-size:13px;color:#64748b;margin-bottom:1.25rem;line-height:1.7;}
+
+/* Cards */
+.card{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.05);}
+
+/* KO */
+.ko-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}
+.ko-card{border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;}
+.ko-hdr{padding:9px 13px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;}
+.ko-body{padding:10px 13px;background:white;}
+.ko-item{font-size:12px;color:#475569;padding:5px 0;border-bottom:1px solid #f1f5f9;line-height:1.5;}
+.ko-item:last-child{border-bottom:none;}
+.ko-item strong{color:#1e293b;}
+.kh-g{background:#14532d;color:#bbf7d0;}
+.kh-b{background:#1e3a8a;color:#bfdbfe;}
+.kh-t{background:#134e4a;color:#99f6e4;}
+.kh-o{background:#7c2d12;color:#fed7aa;}
+
+/* Suspension Explorer */
+.exp-wrap{background:#0f172a;border-radius:12px;overflow:hidden;border:1px solid #1e293b;}
+.exp-tabs{display:flex;background:#1e293b;overflow-x:auto;}
+.exp-tab{flex:1;min-width:90px;padding:10px 8px;font-size:11px;font-weight:700;cursor:pointer;color:#64748b;
+  border:none;background:transparent;transition:all 0.15s;text-align:center;white-space:nowrap;}
+.exp-tab:hover{color:#4ade80;}
+.exp-tab.active{background:#16a34a;color:white;}
+.exp-body{padding:1.25rem;}
+.exp-panel{display:none;}
+.exp-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start;}
+.exp-canvas-wrap{background:#1e293b;border-radius:10px;padding:8px;}
+.exp-info h3{font-size:15px;font-weight:700;color:#4ade80;margin-bottom:8px;}
+.exp-info p{font-size:12px;color:#94a3b8;line-height:1.7;margin-bottom:8px;}
+.exp-fact{font-size:11px;padding:6px 10px;border-radius:6px;margin-bottom:5px;font-weight:600;}
+.ef-g{background:rgba(74,222,128,0.1);color:#86efac;border:1px solid rgba(74,222,128,0.25);}
+.ef-b{background:rgba(59,130,246,0.1);color:#93c5fd;border:1px solid rgba(59,130,246,0.25);}
+.ef-r{background:rgba(239,68,68,0.1);color:#fca5a5;border:1px solid rgba(239,68,68,0.25);}
+.ef-o{background:rgba(249,115,22,0.1);color:#fdba74;border:1px solid rgba(249,115,22,0.25);}
+.ef-s{background:rgba(148,163,184,0.1);color:#cbd5e1;border:1px solid rgba(148,163,184,0.25);}
+
+/* Damper simulator */
+.damper-wrap{background:#0f172a;border-radius:12px;padding:1.25rem;border:1px solid #1e293b;}
+.damper-tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;}
+.damper-tab{padding:7px 14px;border:1px solid #1e293b;border-radius:6px;font-size:12px;font-weight:600;
+  cursor:pointer;background:#1e293b;color:#64748b;transition:all 0.15s;}
+.damper-tab.active{background:#16a34a;border-color:#16a34a;color:white;}
+.damper-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start;}
+.damper-canvas-wrap{background:#1e293b;border-radius:8px;padding:8px;}
+.damper-info{color:#94a3b8;}
+.damper-info h4{font-size:13px;font-weight:700;color:#4ade80;margin-bottom:6px;}
+.damper-info p{font-size:12px;line-height:1.7;margin-bottom:6px;}
+.d-stat{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.d-stat-label{font-size:11px;color:#64748b;min-width:80px;}
+.d-bar-track{flex:1;height:5px;background:#1e293b;border-radius:3px;overflow:hidden;border:1px solid #334155;}
+.d-bar-fill{height:100%;border-radius:3px;transition:width 0.5s;}
+
+/* Fault finder */
+.fault-card{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;margin-bottom:10px;}
+.fault-scenario{font-size:13px;font-weight:600;color:#1e293b;margin-bottom:10px;line-height:1.5;}
+.fault-opts{display:flex;flex-direction:column;gap:7px;}
+.fault-opt{padding:9px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:12px;cursor:pointer;
+  background:white;color:#475569;text-align:left;transition:all 0.15s;}
+.fault-opt:hover:not(:disabled){border-color:#16a34a;color:#15803d;}
+.fault-opt.correct{background:#f0fdf4;border-color:#16a34a;color:#14532d;}
+.fault-opt.wrong{background:#fef2f2;border-color:#ef4444;color:#991b1b;}
+.fault-fb{font-size:12px;margin-top:10px;padding:8px 12px;border-radius:6px;display:none;line-height:1.6;}
+.fault-fb.show{display:block;}
+.fault-fb.good{background:#f0fdf4;color:#14532d;}
+.fault-fb.bad{background:#fef2f2;color:#991b1b;}
+
+/* True/False */
+.tf-card{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1rem 1.25rem;margin-bottom:10px;}
+.tf-stmt{font-size:13px;color:#1e293b;margin-bottom:10px;line-height:1.6;}
+.tf-btns{display:flex;gap:8px;}
+.tf-btn{padding:7px 22px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;background:white;color:#64748b;transition:all 0.15s;}
+.tf-btn:hover:not(:disabled){border-color:#16a34a;}
+.tf-btn.ok{background:#f0fdf4;border-color:#16a34a;color:#14532d;}
+.tf-btn.no{background:#fef2f2;border-color:#ef4444;color:#991b1b;}
+.tf-exp{font-size:12px;margin-top:8px;padding:7px 10px;border-radius:6px;display:none;}
+.tf-exp.show{display:block;}
+.tf-exp.good{background:#f0fdf4;color:#14532d;}
+.tf-exp.bad{background:#fef2f2;color:#991b1b;}
+
+/* Quiz */
+.q-card{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:12px;}
+.q-num{font-size:10px;font-weight:700;color:#16a34a;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}
+.q-text{font-size:13px;font-weight:600;color:#1e293b;margin-bottom:10px;line-height:1.5;}
+.q-opts{display:flex;flex-direction:column;gap:7px;}
+.q-opt{padding:9px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:12px;cursor:pointer;
+  background:white;color:#475569;text-align:left;transition:all 0.15s;}
+.q-opt:hover:not(:disabled){border-color:#16a34a;color:#15803d;}
+.q-opt.correct{background:#f0fdf4;border-color:#16a34a;color:#14532d;}
+.q-opt.wrong{background:#fef2f2;border-color:#ef4444;color:#991b1b;}
+.q-fb{font-size:11px;margin-top:8px;padding:7px 10px;border-radius:6px;display:none;}
+.q-fb.show{display:block;}
+.q-fb.good{background:#f0fdf4;color:#14532d;}
+.q-fb.bad{background:#fef2f2;color:#991b1b;}
+.prog-wrap{display:flex;align-items:center;gap:14px;padding:10px 0;margin-bottom:1rem;}
+.prog-score{font-size:22px;font-weight:800;color:#16a34a;min-width:70px;}
+.prog-track{flex:1;height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:#16a34a;transition:width 0.3s;}
+
+/* Reflect */
+.ref-q{font-size:13px;font-weight:600;color:#16a34a;margin-bottom:6px;}
+.ref-area{width:100%;min-height:75px;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:8px;
+  font-size:12px;color:#1e293b;background:white;resize:vertical;font-family:inherit;line-height:1.6;}
+.ref-area:focus{outline:none;border-color:#16a34a;}
+.ref-list{display:flex;flex-direction:column;gap:1rem;}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem;}
+.sum-card{background:#f8fafc;border-radius:10px;padding:1rem;text-align:center;border:1px solid #e2e8f0;}
+.sum-val{font-size:28px;font-weight:800;color:#16a34a;}
+.sum-label{font-size:11px;color:#94a3b8;margin-top:4px;}
+.sum-msg{border-radius:10px;padding:1rem 1.25rem;font-size:13px;line-height:1.7;}
+.sum-great{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;}
+.sum-mid{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;}
+.sum-low{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
+
+.btn{padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.15s;}
+.btn-green{background:#16a34a;color:white;border:none;}
+.btn-green:hover{background:#15803d;}
+.btn-row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;}
+.score-txt{font-size:12px;color:#94a3b8;}
+
+@media(max-width:580px){.exp-panel.active,.damper-grid{grid-template-columns:1fr;}.sum-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="prev-chips">
+      <span class="prev-chip c1">✓ Steering Systems</span>
+      <span class="prev-chip c2">✓ Alignment & Geometry</span>
+      <span class="prev-chip c3">✓ Vehicle Dynamics</span>
+      <span class="prev-chip c4">✓ Wheels & Tyres</span>
+      <span class="prev-chip c5">▶ Suspension Systems (this lesson)</span>
+    </div>
+    <h1 style="margin-top:10px;">Suspension Systems</h1>
+    <p>Types, components, dampers, springs & inspection</p>
+    <div class="hbadges">
+      <span class="hbadge">Level 2 Motor Vehicle</span>
+      <span class="hbadge">Self-directed</span>
+      <span class="hbadge">6 activities</span>
+      <span class="hbadge">~60 minutes</span>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" onclick="showSection('knowledge')">1. Knowledge organiser</button>
+    <button class="nav-btn" onclick="showSection('explorer')">2. System explorer</button>
+    <button class="nav-btn" onclick="showSection('damper')">3. Damper simulator</button>
+    <button class="nav-btn" onclick="showSection('faults')">4. Fault finder</button>
+    <button class="nav-btn" onclick="showSection('quiz')">5. Knowledge check</button>
+    <button class="nav-btn" onclick="showSection('reflect')">6. Reflect</button>
+  </div>
+
+  <!-- 1. KNOWLEDGE ORGANISER -->
+  <div class="section active" id="section-knowledge">
+    <p class="section-title">Knowledge organiser</p>
+    <p class="section-intro">Read this carefully before starting the activities. Suspension links directly to alignment (changing geometry under load), tyres (keeping them in contact with the road), and vehicle dynamics (controlling weight transfer).</p>
+    <div class="ko-grid">
+      <div class="ko-card">
+        <div class="ko-hdr kh-g">Suspension types</div>
+        <div class="ko-body">
+          <div class="ko-item"><strong>MacPherson strut</strong> — the most common front suspension. A single wishbone (lower arm) and a combined coil spring/damper unit (strut). Simple, compact, widely used on FWD cars.</div>
+          <div class="ko-item"><strong>Double wishbone</strong> — upper and lower wishbones. Better geometry control through suspension travel. Common on performance cars and many rear axles.</div>
+          <div class="ko-item"><strong>Multi-link</strong> — uses three or more links per wheel. Excellent geometry control, refined ride and handling. Common on modern rear axles.</div>
+          <div class="ko-item"><strong>Torsion beam (twist beam)</strong> — a simple rear axle where a beam connects both rear wheels. Cheap and compact. Common on budget FWD cars.</div>
+          <div class="ko-item"><strong>Solid axle (live axle)</strong> — both wheels on one rigid beam. Simple and strong. Found on commercial vehicles, off-road vehicles, and older cars.</div>
+          <div class="ko-item"><strong>Air suspension</strong> — uses air bellows instead of coil springs. Self-levelling, adjustable ride height, very smooth ride. Found on luxury and commercial vehicles.</div>
+        </div>
+      </div>
+      <div class="ko-card">
+        <div class="ko-hdr kh-b">Springs & dampers</div>
+        <div class="ko-body">
+          <div class="ko-item"><strong>Coil spring</strong> — the most common type. Absorbs road inputs and supports vehicle weight. Works alone or around the damper (coilover).</div>
+          <div class="ko-item"><strong>Leaf spring</strong> — strips of spring steel layered together. Simple and strong. Common on commercial vehicles, rear axles, and older cars.</div>
+          <div class="ko-item"><strong>Torsion bar</strong> — a long steel bar that twists to provide spring force. Used on some older/off-road vehicles.</div>
+          <div class="ko-item"><strong>Damper (shock absorber)</strong> — controls the rate of spring compression and rebound. Without dampers, the vehicle would continue bouncing after every bump.</div>
+          <div class="ko-item"><strong>Bump stop</strong> — rubber block that limits maximum suspension compression. Prevents metal-to-metal contact.</div>
+          <div class="ko-item"><strong>Anti-roll bar (ARB)</strong> — a torsional steel bar linking left and right suspension. Reduces body roll in corners.</div>
+        </div>
+      </div>
+      <div class="ko-card">
+        <div class="ko-hdr kh-t">Key components</div>
+        <div class="ko-body">
+          <div class="ko-item"><strong>Subframe</strong> — steel frame that the suspension mounts to, isolated from the body by rubber bushes to reduce noise and vibration.</div>
+          <div class="ko-item"><strong>Wishbone / control arm</strong> — the link that connects the wheel hub to the subframe/body. Controls wheel movement and geometry.</div>
+          <div class="ko-item"><strong>Ball joint</strong> — allows the wishbone to pivot while supporting the wheel load. Wear causes play and handling instability.</div>
+          <div class="ko-item"><strong>Rubber bush</strong> — flexible rubber sleeve in suspension joints. Isolates vibration and allows controlled movement. Wear causes knocking and poor geometry.</div>
+          <div class="ko-item"><strong>Top mount</strong> — the upper mounting point of a MacPherson strut. Includes a bearing to allow the strut to rotate when steering.</div>
+          <div class="ko-item"><strong>Hub / stub axle</strong> — the component the wheel bolts to. On driven wheels, the driveshaft passes through the hub.</div>
+        </div>
+      </div>
+      <div class="ko-card">
+        <div class="ko-hdr kh-o">Faults & inspection</div>
+        <div class="ko-body">
+          <div class="ko-item"><strong>Worn dampers</strong> — vehicle bounces repeatedly after bumps, dips at front under braking, nose-dives. Bounce test: push down on each corner — should rebound once and settle.</div>
+          <div class="ko-item"><strong>Worn ball joints</strong> — clunking over bumps, steering vagueness, excess play when wheel rocked at 12 & 6 o'clock.</div>
+          <div class="ko-item"><strong>Worn rubber bushes</strong> — knocking/clunking, poor geometry, steering wander. Visible cracking or distortion.</div>
+          <div class="ko-item"><strong>Broken/weak spring</strong> — vehicle sits lower on one corner, poor ride, possible tyre contact with bodywork.</div>
+          <div class="ko-item"><strong>Leaking damper</strong> — oil visible on damper body. MOT advisory or failure depending on severity.</div>
+          <div class="ko-item"><strong>MOT checks</strong> — free play in joints, condition of rubber boots, damper operation (bounce test), spring condition, security of mountings.</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem;background:#f0fdf4;border-color:#bbf7d0;">
+      <p style="font-size:12px;color:#15803d;font-weight:700;margin-bottom:5px;">🔗 Links to previous lessons</p>
+      <p style="font-size:12px;color:#166534;line-height:1.7;">Suspension directly affects <strong>wheel alignment</strong> (Lesson 2) — worn bushes and ball joints shift camber and toe out of spec. It affects <strong>vehicle dynamics</strong> (Lesson 3) — worn dampers allow tyre bounce, reducing the contact patch and grip available. And it affects <strong>tyres</strong> (Lesson 4) — poor suspension leads to uneven wear patterns like scalloping/cupping.</p>
+    </div>
+    <div style="margin-top:1rem;text-align:right;">
+      <button class="btn btn-green" onclick="showSection('explorer')">Next: system explorer →</button>
+    </div>
+  </div>
+
+  <!-- 2. SYSTEM EXPLORER -->
+  <div class="section" id="section-explorer">
+    <p class="section-title">System explorer</p>
+    <p class="section-intro">Click each tab to explore a suspension type. Study the diagram and read the key facts before moving on.</p>
+    <div class="exp-wrap">
+      <div class="exp-tabs">
+        <button class="exp-tab active" onclick="switchExp('macpherson',this)">MacPherson strut</button>
+        <button class="exp-tab" onclick="switchExp('wishbone',this)">Double wishbone</button>
+        <button class="exp-tab" onclick="switchExp('torsion',this)">Torsion beam</button>
+        <button class="exp-tab" onclick="switchExp('multilink',this)">Multi-link</button>
+        <button class="exp-tab" onclick="switchExp('leaf',this)">Leaf spring</button>
+        <button class="exp-tab" onclick="switchExp('air',this)">Air suspension</button>
+      </div>
+      <div class="exp-body">
+
+        <div class="exp-panel active" id="exp-macpherson">
+          <div class="exp-canvas-wrap"><canvas id="cv-macpherson" width="280" height="280"></canvas></div>
+          <div class="exp-info">
+            <h3>MacPherson strut</h3>
+            <p>The MacPherson strut is the most widely used front suspension system on modern front-wheel drive cars. It combines the coil spring and damper into a single strut unit, which also acts as the upper suspension link.</p>
+            <div class="ef-s exp-fact"><strong>Components:</strong> Strut (spring + damper), lower wishbone/control arm, ball joint, top mount bearing, anti-roll bar drop link.</div>
+            <div class="ef-g exp-fact">✓ Simple design — fewer components than double wishbone</div>
+            <div class="ef-g exp-fact">✓ Compact — suits transverse engine/FWD layout</div>
+            <div class="ef-g exp-fact">✓ Low cost to manufacture and repair</div>
+            <div class="ef-r exp-fact">✗ Less geometry control than double wishbone</div>
+            <div class="ef-r exp-fact">✗ Camber changes more through suspension travel</div>
+            <div class="ef-b exp-fact">Found on: Ford Focus, VW Golf, Toyota Yaris, Vauxhall Astra and most FWD hatchbacks</div>
+          </div>
+        </div>
+
+        <div class="exp-panel" id="exp-wishbone">
+          <div class="exp-canvas-wrap"><canvas id="cv-wishbone" width="280" height="280"></canvas></div>
+          <div class="exp-info">
+            <h3>Double wishbone</h3>
+            <p>Uses two wishbone-shaped control arms (upper and lower) to locate the wheel hub. The coil spring and damper are separate components, mounted between the lower wishbone and the body.</p>
+            <div class="ef-s exp-fact"><strong>Components:</strong> Upper wishbone, lower wishbone, coil spring, separate damper, upper and lower ball joints.</div>
+            <div class="ef-g exp-fact">✓ Excellent camber control through suspension travel</div>
+            <div class="ef-g exp-fact">✓ Better handling and stability at speed</div>
+            <div class="ef-g exp-fact">✓ Allows negative camber in corners for improved grip</div>
+            <div class="ef-r exp-fact">✗ More complex — higher cost to manufacture and repair</div>
+            <div class="ef-r exp-fact">✗ Takes up more space — less common on FWD cars</div>
+            <div class="ef-b exp-fact">Found on: BMW 3 Series (rear), Honda Civic Type R, most sports and performance cars, many luxury vehicles</div>
+          </div>
+        </div>
+
+        <div class="exp-panel" id="exp-torsion">
+          <div class="exp-canvas-wrap"><canvas id="cv-torsion" width="280" height="280"></canvas></div>
+          <div class="exp-info">
+            <h3>Torsion beam (twist beam)</h3>
+            <p>A simple and cheap rear suspension design where both rear wheels are connected by a single beam axle. The beam can twist slightly to allow some independent wheel movement. A coil spring and separate damper (or combined) connect the beam to the body.</p>
+            <div class="ef-s exp-fact"><strong>Components:</strong> Twist beam, trailing arms, coil springs or coupled spring/damper units, anti-roll function built into beam.</div>
+            <div class="ef-g exp-fact">✓ Very cheap to produce and repair</div>
+            <div class="ef-g exp-fact">✓ Compact — maximises boot space on FWD cars</div>
+            <div class="ef-r exp-fact">✗ Semi-independent — not truly independent on each side</div>
+            <div class="ef-r exp-fact">✗ Limited geometry control compared to multi-link</div>
+            <div class="ef-b exp-fact">Found on: VW Polo, Ford Fiesta, Renault Clio, Peugeot 208 rear axles</div>
+          </div>
+        </div>
+
+        <div class="exp-panel" id="exp-multilink">
+          <div class="exp-canvas-wrap"><canvas id="cv-multilink" width="280" height="280"></canvas></div>
+          <div class="exp-info">
+            <h3>Multi-link suspension</h3>
+            <p>Uses three or more separate links per wheel to control its motion. Each link can be tuned independently to optimise both ride and handling. Found on most modern premium rear axles.</p>
+            <div class="ef-s exp-fact"><strong>Components:</strong> Three to five control links per wheel, coil spring, damper, subframe with rubber mounts.</div>
+            <div class="ef-g exp-fact">✓ Best geometry control of all suspension types</div>
+            <div class="ef-g exp-fact">✓ Excellent combination of ride comfort and handling</div>
+            <div class="ef-g exp-fact">✓ Can be tuned for toe-in under load for stability</div>
+            <div class="ef-r exp-fact">✗ Most complex and expensive to manufacture</div>
+            <div class="ef-r exp-fact">✗ More expensive to repair — more components to check</div>
+            <div class="ef-b exp-fact">Found on: BMW 3 Series, Mercedes C-Class, Audi A4, most modern premium and performance vehicles rear axles</div>
+          </div>
+        </div>
+
+        <div class="exp-panel" id="exp-leaf">
+          <div class="exp-canvas-wrap"><canvas id="cv-leaf" width="280" height="280"></canvas></div>
+          <div class="exp-info">
+            <h3>Leaf spring</h3>
+            <p>One of the oldest suspension designs. Multiple strips (leaves) of spring steel are clamped together. The spring itself locates the axle, acting as both spring and suspension link. A damper is fitted separately.</p>
+            <div class="ef-s exp-fact"><strong>Components:</strong> Leaf pack (multiple spring blades), U-bolts (clamp axle to spring), shackle (allows spring length change), damper.</div>
+            <div class="ef-g exp-fact">✓ Very strong — handles heavy loads well</div>
+            <div class="ef-g exp-fact">✓ Simple design — easy to repair/replace</div>
+            <div class="ef-g exp-fact">✓ Self-locating — spring also acts as the suspension link</div>
+            <div class="ef-r exp-fact">✗ Harsh ride compared to coil spring systems</div>
+            <div class="ef-r exp-fact">✗ Heavy — not suitable for performance applications</div>
+            <div class="ef-b exp-fact">Found on: Ford Transit, Land Rover Defender (rear), most pickup trucks, commercial vehicles</div>
+          </div>
+        </div>
+
+        <div class="exp-panel" id="exp-air">
+          <div class="exp-canvas-wrap"><canvas id="cv-air" width="280" height="280"></canvas></div>
+          <div class="exp-info">
+            <h3>Air suspension</h3>
+            <p>Replaces the coil spring with an air-filled rubber bellows (air spring). A compressor and control system manage air pressure to maintain a constant ride height regardless of load, and can adjust stiffness on the move.</p>
+            <div class="ef-s exp-fact"><strong>Components:</strong> Air spring (bellows), compressor, air reservoir, control module/ECU, height sensors, solenoid valves, damper.</div>
+            <div class="ef-g exp-fact">✓ Self-levelling — maintains ride height under load</div>
+            <div class="ef-g exp-fact">✓ Adjustable stiffness — comfort vs sport modes</div>
+            <div class="ef-g exp-fact">✓ Very smooth ride quality</div>
+            <div class="ef-r exp-fact">✗ Complex and expensive — high repair costs</div>
+            <div class="ef-r exp-fact">✗ Air springs can fail suddenly — vehicle drops to bump stops</div>
+            <div class="ef-r exp-fact">✗ Requires specialist diagnostic equipment</div>
+            <div class="ef-b exp-fact">Found on: Range Rover, Mercedes S-Class, Audi A8, most HGVs and coaches (rear air suspension very common)</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem;background:#f0fdf4;border-color:#bbf7d0;">
+      <p style="font-size:12px;color:#15803d;"><span style="font-weight:700;">Quick task:</span> Without looking at the explorer, try to name the suspension type most commonly found on the front of a budget FWD hatchback, and state two advantages it has over a double wishbone system.</p>
+    </div>
+  </div>
+
+  <!-- 3. DAMPER SIMULATOR -->
+  <div class="section" id="section-damper">
+    <p class="section-title">Damper simulator</p>
+    <p class="section-intro">A damper (shock absorber) controls how quickly the spring compresses and rebounds. Click each condition to see how it affects vehicle behaviour — and why worn dampers are dangerous.</p>
+    <div class="damper-wrap">
+      <div class="damper-tabs">
+        <button class="damper-tab active" onclick="switchDamper('good',this)">Good damper</button>
+        <button class="damper-tab" onclick="switchDamper('worn',this)">Worn damper</button>
+        <button class="damper-tab" onclick="switchDamper('blown',this)">Failed (blown) damper</button>
+        <button class="damper-tab" onclick="switchDamper('stiff',this)">Over-stiff (uprated)</button>
+      </div>
+      <div class="damper-grid">
+        <div class="damper-canvas-wrap"><canvas id="damperCanvas" width="280" height="300"></canvas></div>
+        <div class="damper-info">
+          <h4 id="damperTitle">Good damper</h4>
+          <p id="damperDesc">A correctly functioning damper absorbs one bump and settles the wheel back to its normal position quickly. The tyre stays in firm contact with the road throughout.</p>
+          <div class="d-stat"><span class="d-stat-label">Ride comfort</span><div class="d-bar-track"><div class="d-bar-fill" id="db-comfort" style="width:80%;background:#4ade80;"></div></div></div>
+          <div class="d-stat"><span class="d-stat-label">Tyre contact</span><div class="d-bar-track"><div class="d-bar-fill" id="db-contact" style="width:90%;background:#22d3ee;"></div></div></div>
+          <div class="d-stat"><span class="d-stat-label">Stopping dist.</span><div class="d-bar-track"><div class="d-bar-fill" id="db-braking" style="width:15%;background:#4ade80;"></div></div></div>
+          <div class="d-stat"><span class="d-stat-label">Wear rate</span><div class="d-bar-track"><div class="d-bar-fill" id="db-wear" style="width:10%;background:#4ade80;"></div></div></div>
+          <div style="margin-top:10px;" id="damperFacts"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem;">
+      <p style="font-size:12px;color:#64748b;"><span style="font-weight:700;color:#16a34a;">Bounce test:</span> The standard workshop check for damper condition is the bounce test. Push down firmly on each corner of the vehicle and release. A serviceable damper should allow the vehicle to rebound once and settle. If it bounces more than once, the damper is worn and should be replaced.</p>
+    </div>
+
+    <!-- True/False integrated here -->
+    <p class="section-title" style="margin-top:1.5rem;">True or false?</p>
+    <p class="section-intro">Eight statements about springs, dampers, and suspension components. Decide true or false — you'll get instant feedback.</p>
+    <div id="tfContainer"></div>
+    <div style="margin-top:0.5rem;"><span class="score-txt" id="tfScore"></span></div>
+  </div>
+
+  <!-- 4. FAULT FINDER -->
+  <div class="section" id="section-faults">
+    <p class="section-title">Fault finder</p>
+    <p class="section-intro">Six workshop scenarios. Each involves a suspension fault — read carefully and select the most likely cause or correct action.</p>
+    <div id="faultContainer"></div>
+    <div style="margin-top:0.5rem;"><span class="score-txt" id="faultScore"></span></div>
+  </div>
+
+  <!-- 5. QUIZ -->
+  <div class="section" id="section-quiz">
+    <p class="section-title">Knowledge check</p>
+    <p class="section-intro">Ten questions covering the full lesson. Select the best answer for each one.</p>
+    <div class="prog-wrap">
+      <span class="prog-score" id="quizScoreDisplay">0 / 10</span>
+      <div class="prog-track"><div class="prog-fill" id="quizProgressBar" style="width:0%;"></div></div>
+    </div>
+    <div id="quizContainer"></div>
+  </div>
+
+  <!-- 6. REFLECT -->
+  <div class="section" id="section-reflect">
+    <p class="section-title">Reflect on your learning</p>
+    <p class="section-intro">Write in full sentences where possible. These questions draw on this lesson and previous ones.</p>
+    <div class="card">
+      <div class="ref-list">
+        <div><div class="ref-q">1. Describe the MacPherson strut system. What are its main components and why is it so widely used on modern cars?</div><textarea class="ref-area" id="r1" placeholder="Think about what makes it simple and compact..."></textarea></div>
+        <div><div class="ref-q">2. A customer complains their car bounces noticeably after every pothole and the nose dips sharply under braking. What is the most likely fault and how would you confirm your diagnosis?</div><textarea class="ref-area" id="r2" placeholder="Think about damper function and the bounce test..."></textarea></div>
+        <div><div class="ref-q">3. Explain why a worn suspension bush could eventually cause a wheel alignment problem, and how this might appear on the tyres.</div><textarea class="ref-area" id="r3" placeholder="Think about how bushes affect geometry..."></textarea></div>
+        <div><div class="ref-q">4. What is the purpose of an anti-roll bar? How does it reduce body roll in corners?</div><textarea class="ref-area" id="r4" placeholder="Think about what happens to suspension on the outside of a corner..."></textarea></div>
+        <div><div class="ref-q">5. Looking across all five lessons — steering, alignment, dynamics, tyres, and now suspension — identify the single most important lesson you have taken away about how vehicle systems work together.</div><textarea class="ref-area" id="r5" placeholder="Try to draw a connection across at least two lessons..."></textarea></div>
+      </div>
+      <div class="btn-row" style="margin-top:1.25rem;">
+        <button class="btn btn-green" onclick="saveReflect()">Save &amp; view my summary</button>
+        <span id="savedMsg" style="display:none;font-size:12px;color:#16a34a;font-weight:700;">Saved!</span>
+      </div>
+    </div>
+    <div id="finalSummary" style="display:none;margin-top:1.5rem;">
+      <p class="section-title">Your session summary</p>
+      <div class="sum-grid">
+        <div class="sum-card"><div class="sum-val" id="sumQuiz">—</div><div class="sum-label">Quiz score</div></div>
+        <div class="sum-card"><div class="sum-val" id="sumFault">—</div><div class="sum-label">Fault finder</div></div>
+        <div class="sum-card"><div class="sum-val" id="sumTF">—</div><div class="sum-label">True / false</div></div>
+      </div>
+      <div class="sum-msg" id="sumFeedback"></div>
+    </div>
+  </div>
+
+</div>
+<script>
+var ST={quizScore:0,faultScore:0,tfScore:0};
+
+function showSection(id){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('section-'+id).classList.add('active');
+  var map={knowledge:0,explorer:1,damper:2,faults:3,quiz:4,reflect:5};
+  document.querySelectorAll('.nav-btn')[map[id]].classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='explorer') drawAllExp();
+  if(id==='damper'){drawDamper('good');drawAllExp();}
+}
+
+// ── EXPLORER ────────────────────────────────────────────────────────────────
+function switchExp(name,el){
+  document.querySelectorAll('.exp-tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.exp-panel').forEach(function(p){p.classList.remove('active');});
+  el.classList.add('active');
+  document.getElementById('exp-'+name).classList.add('active');
+  setTimeout(function(){drawExpCanvas(name);},30);
+}
+
+function drawAllExp(){
+  ['macpherson','wishbone','torsion','multilink','leaf','air'].forEach(drawExpCanvas);
+}
+
+function drawExpCanvas(name){
+  var id='cv-'+name;
+  var el=document.getElementById(id); if(!el)return;
+  var ctx=el.getContext('2d');
+  var W=el.width,H=el.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#1e293b'; ctx.fillRect(0,0,W,H);
+
+  var GREEN='#4ade80',BLUE='#60a5fa',AMBER='#fbbf24',RED='#f87171',GRAY='#94a3b8',LGRAY='#475569',WHITE='#e2e8f0';
+  var cx=W/2;
+
+  if(name==='macpherson'){
+    // Ground
+    ctx.fillStyle='#334155'; ctx.fillRect(0,H-20,W,20);
+    // Wheel
+    ctx.beginPath(); ctx.arc(cx,H-55,38,0,Math.PI*2);
+    ctx.fillStyle='#334155'; ctx.fill();
+    ctx.strokeStyle=GRAY; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,H-55,22,0,Math.PI*2);
+    ctx.fillStyle=LGRAY; ctx.fill();
+    // Strut (spring+damper combined)
+    var strutBot=H-93, strutTop=90;
+    ctx.strokeStyle=GREEN; ctx.lineWidth=4; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(cx,strutTop); ctx.lineTo(cx,strutBot); ctx.stroke();
+    // Spring coils around strut
+    ctx.strokeStyle=AMBER; ctx.lineWidth=2.5;
+    for(var i=0;i<8;i++){
+      var y1=strutBot-20-i*18, y2=y1-12;
+      ctx.beginPath(); ctx.moveTo(cx-14,y1); ctx.lineTo(cx+14,y2); ctx.stroke();
+    }
+    // Lower wishbone
+    ctx.strokeStyle=BLUE; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(cx-60,H-78); ctx.lineTo(cx,H-93); ctx.stroke();
+    // Labels
+    ctx.fillStyle=GREEN; ctx.font='bold 10px sans-serif'; ctx.textAlign='left';
+    ctx.fillText('Strut',cx+8,strutTop+50);
+    ctx.fillStyle=AMBER; ctx.fillText('Spring',cx+8,strutTop+90);
+    ctx.fillStyle=BLUE; ctx.fillText('Lower wishbone',10,H-60);
+    // Top mount
+    ctx.beginPath(); ctx.arc(cx,strutTop,8,0,Math.PI*2);
+    ctx.fillStyle=RED; ctx.fill();
+    ctx.fillStyle=RED; ctx.font='bold 10px sans-serif'; ctx.textAlign='right';
+    ctx.fillText('Top mount',cx-10,strutTop+4);
+
+  }else if(name==='wishbone'){
+    ctx.fillStyle='#334155'; ctx.fillRect(0,H-20,W,20);
+    // Wheel
+    ctx.beginPath(); ctx.arc(cx,H-58,36,0,Math.PI*2);
+    ctx.fillStyle='#334155'; ctx.fill(); ctx.strokeStyle=GRAY; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,H-58,20,0,Math.PI*2);
+    ctx.fillStyle=LGRAY; ctx.fill();
+    // Upper wishbone
+    ctx.strokeStyle=GREEN; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(cx-55,130); ctx.lineTo(cx,115); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx+55,130); ctx.lineTo(cx,115); ctx.stroke();
+    // Lower wishbone
+    ctx.strokeStyle=BLUE; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(cx-55,H-80); ctx.lineTo(cx,H-94); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx+55,H-80); ctx.lineTo(cx,H-94); ctx.stroke();
+    // Coil spring
+    ctx.strokeStyle=AMBER; ctx.lineWidth=3;
+    for(var i=0;i<7;i++){
+      var y=H-78-i*20;
+      ctx.beginPath(); ctx.moveTo(cx-12,y); ctx.lineTo(cx+12,y-12); ctx.stroke();
+    }
+    // Damper
+    ctx.strokeStyle=RED; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx+20,H-80); ctx.lineTo(cx+20,140); ctx.stroke();
+    ctx.fillStyle=GREEN; ctx.font='bold 10px sans-serif'; ctx.textAlign='right';
+    ctx.fillText('Upper wishbone',cx-2,122);
+    ctx.fillStyle=BLUE; ctx.textAlign='right';
+    ctx.fillText('Lower wishbone',cx-2,H-88);
+    ctx.fillStyle=AMBER; ctx.textAlign='left';
+    ctx.fillText('Spring',cx+28,H-100);
+    ctx.fillStyle=RED; ctx.fillText('Damper',cx+28,155);
+
+  }else if(name==='torsion'){
+    ctx.fillStyle='#334155'; ctx.fillRect(0,H-20,W,20);
+    // Two wheels
+    [[70,H-50],[210,H-50]].forEach(function(pos){
+      ctx.beginPath(); ctx.arc(pos[0],pos[1],30,0,Math.PI*2);
+      ctx.fillStyle='#334155'; ctx.fill(); ctx.strokeStyle=GRAY; ctx.lineWidth=2.5; ctx.stroke();
+      ctx.beginPath(); ctx.arc(pos[0],pos[1],16,0,Math.PI*2);
+      ctx.fillStyle=LGRAY; ctx.fill();
+    });
+    // Twist beam
+    ctx.strokeStyle=GREEN; ctx.lineWidth=8; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(70,H-80); ctx.lineTo(210,H-80); ctx.stroke();
+    // Trailing arms
+    ctx.strokeStyle=BLUE; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(70,H-80); ctx.lineTo(70,120); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(210,H-80); ctx.lineTo(210,120); ctx.stroke();
+    // Springs
+    [70,210].forEach(function(x){
+      ctx.strokeStyle=AMBER; ctx.lineWidth=2.5;
+      for(var i=0;i<5;i++){
+        var y=H-80-15-i*18;
+        ctx.beginPath(); ctx.moveTo(x-10,y); ctx.lineTo(x+10,y-10); ctx.stroke();
+      }
+    });
+    // Labels
+    ctx.fillStyle=GREEN; ctx.font='bold 10px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('Twist beam',cx,H-88);
+    ctx.fillStyle=BLUE; ctx.fillText('Trailing arm',cx,108);
+    ctx.fillStyle=AMBER; ctx.fillText('Springs',cx,H-130);
+
+  }else if(name==='multilink'){
+    ctx.fillStyle='#334155'; ctx.fillRect(0,H-20,W,20);
+    ctx.beginPath(); ctx.arc(cx,H-58,34,0,Math.PI*2);
+    ctx.fillStyle='#334155'; ctx.fill(); ctx.strokeStyle=GRAY; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,H-58,18,0,Math.PI*2);
+    ctx.fillStyle=LGRAY; ctx.fill();
+    // Multiple links
+    var links=[
+      [cx-60,H-75,cx,H-95,GREEN],
+      [cx+60,H-75,cx,H-95,GREEN],
+      [cx-55,H-110,cx,H-118,BLUE],
+      [cx+55,H-110,cx,H-118,BLUE],
+      [cx-50,130,cx,H-118,AMBER],
+    ];
+    links.forEach(function(l){
+      ctx.strokeStyle=l[4]; ctx.lineWidth=3.5;
+      ctx.beginPath(); ctx.moveTo(l[0],l[1]); ctx.lineTo(l[2],l[3]); ctx.stroke();
+    });
+    // Spring+damper
+    ctx.strokeStyle=RED; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx+18,H-95); ctx.lineTo(cx+18,100); ctx.stroke();
+    ctx.strokeStyle=AMBER; ctx.lineWidth=2.5;
+    for(var i=0;i<5;i++){
+      var y=H-95-20-i*18;
+      ctx.beginPath(); ctx.moveTo(cx+12,y); ctx.lineTo(cx+24,y-10); ctx.stroke();
+    }
+    ctx.fillStyle=WHITE; ctx.font='bold 10px sans-serif'; ctx.textAlign='right';
+    ctx.fillText('Multiple links',cx-2,H-76);
+    ctx.fillText('(3-5 per wheel)',cx-2,H-64);
+
+  }else if(name==='leaf'){
+    ctx.fillStyle='#334155'; ctx.fillRect(0,H-20,W,20);
+    // Axle
+    ctx.strokeStyle=GRAY; ctx.lineWidth=10;
+    ctx.beginPath(); ctx.moveTo(40,H-60); ctx.lineTo(W-40,H-60); ctx.stroke();
+    // Leaf spring stack
+    var leafW=160, leafX=(W-leafW)/2;
+    [0,3,6,9,12].forEach(function(off,i){
+      ctx.strokeStyle=AMBER; ctx.lineWidth=5-i*0.5;
+      var yw=leafW-i*14;
+      ctx.beginPath();
+      ctx.moveTo(cx-yw/2,H-60-14-off);
+      ctx.quadraticCurveTo(cx,H-85-off-i*4,cx+yw/2,H-60-14-off);
+      ctx.stroke();
+    });
+    // U-bolts
+    [cx-12,cx+12].forEach(function(x){
+      ctx.strokeStyle=RED; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(x,H-48); ctx.lineTo(x,H-78); ctx.stroke();
+    });
+    // Shackle
+    ctx.strokeStyle=BLUE; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx+leafW/2-5,H-74); ctx.lineTo(cx+leafW/2+12,H-55); ctx.stroke();
+    // Damper
+    ctx.strokeStyle=RED; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx-50,H-60); ctx.lineTo(cx-50,H-150); ctx.stroke();
+    // Labels
+    ctx.fillStyle=AMBER; ctx.font='bold 10px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('Leaf spring pack',cx,H-120);
+    ctx.fillStyle=RED; ctx.fillText('U-bolt',cx+10,H-42);
+    ctx.fillStyle=BLUE; ctx.textAlign='left';
+    ctx.fillText('Shackle',cx+leafW/2+14,H-60);
+
+  }else if(name==='air'){
+    ctx.fillStyle='#334155'; ctx.fillRect(0,H-20,W,20);
+    ctx.beginPath(); ctx.arc(cx,H-58,34,0,Math.PI*2);
+    ctx.fillStyle='#334155'; ctx.fill(); ctx.strokeStyle=GRAY; ctx.lineWidth=3; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,H-58,18,0,Math.PI*2);
+    ctx.fillStyle=LGRAY; ctx.fill();
+    // Lower arm
+    ctx.strokeStyle=BLUE; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(cx-55,H-80); ctx.lineTo(cx,H-92); ctx.stroke();
+    // Air spring bellows
+    var bh=80, bw=32, by=H-160;
+    ctx.fillStyle='rgba(74,222,128,0.15)';
+    ctx.strokeStyle=GREEN; ctx.lineWidth=2.5;
+    for(var i=0;i<4;i++){
+      var blobY=by+i*22;
+      ctx.beginPath(); ctx.ellipse(cx,blobY,bw/2,10,0,0,Math.PI*2);
+      ctx.fill(); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(cx-bw/2,by); ctx.lineTo(cx-bw/2,by+bh*0.85); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx+bw/2,by); ctx.lineTo(cx+bw/2,by+bh*0.85); ctx.stroke();
+    // Damper
+    ctx.strokeStyle=RED; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx+22,H-92); ctx.lineTo(cx+22,120); ctx.stroke();
+    // Compressor icon
+    ctx.fillStyle=AMBER;
+    ctx.fillRect(cx+50,90,30,20);
+    ctx.fillStyle='#1e293b'; ctx.font='7px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('COMP',cx+65,103);
+    // Air line
+    ctx.strokeStyle=AMBER; ctx.setLineDash([4,3]); ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(cx+32,by+10); ctx.lineTo(cx+50,100); ctx.stroke();
+    ctx.setLineDash([]);
+    // Labels
+    ctx.fillStyle=GREEN; ctx.font='bold 10px sans-serif'; ctx.textAlign='right';
+    ctx.fillText('Air spring',cx-4,by+30);
+    ctx.fillStyle=RED; ctx.textAlign='left';
+    ctx.fillText('Damper',cx+26,135);
+    ctx.fillStyle=AMBER; ctx.fillText('Compressor',cx+52,86);
+  }
+}
+
+// ── DAMPER SIMULATOR ─────────────────────────────────────────────────────────
+var damperState='good';
+var damperAnim=null;
+var damperPhase=0;
+
+var damperData={
+  good:{title:'Good damper',
+    desc:'A correctly functioning damper controls spring rebound precisely. After a bump the wheel settles in 1–2 oscillations. The tyre stays in contact with the road throughout.',
+    comfort:80,contact:92,braking:12,wear:10,
+    facts:['<div class="ef-g exp-fact">✓ Tyre stays firmly planted on the road</div>','<div class="ef-g exp-fact">✓ Braking distance is optimal</div>','<div class="ef-g exp-fact">✓ Even, predictable tyre wear</div>'],
+    bounces:1.2},
+  worn:{title:'Worn damper',
+    desc:'A worn damper provides less resistance to rebound. The wheel bounces several times after each bump. This reduces tyre contact time and increases stopping distance significantly.',
+    comfort:45,contact:55,braking:55,wear:55,
+    facts:['<div class="ef-o exp-fact">⚠ Tyre bounces — intermittent road contact</div>','<div class="ef-o exp-fact">⚠ Stopping distance increases up to 20%</div>','<div class="ef-o exp-fact">⚠ Scalloping/cupping tyre wear pattern develops</div>'],
+    bounces:3.5},
+  blown:{title:'Failed (blown) damper',
+    desc:'A blown damper has lost its hydraulic fluid. It provides almost no resistance — the wheel bounces repeatedly and uncontrollably. This is dangerous and must be replaced immediately.',
+    comfort:10,contact:25,braking:90,wear:90,
+    facts:['<div class="ef-r exp-fact">✗ Severe uncontrolled bouncing — vehicle unsafe</div>','<div class="ef-r exp-fact">✗ Stopping distance massively increased</div>','<div class="ef-r exp-fact">✗ Risk of loss of control — replacement urgent</div>'],
+    bounces:7},
+  stiff:{title:'Over-stiff (uprated) damper',
+    desc:'An uprated damper controls body movement very quickly. This improves cornering but transmits road shocks directly into the vehicle — the ride is harsh and can cause driver fatigue.',
+    comfort:30,contact:85,braking:8,wear:25,
+    facts:['<div class="ef-b exp-fact">◎ Good tyre contact — firm and responsive</div>','<div class="ef-b exp-fact">◎ Excellent cornering — reduced body roll</div>','<div class="ef-o exp-fact">⚠ Harsh ride — not suitable for road use</div>'],
+    bounces:0.5},
+};
+
+function switchDamper(name,el){
+  document.querySelectorAll('.damper-tab').forEach(function(t){t.classList.remove('active');});
+  el.classList.add('active');
+  damperState=name;
+  var d=damperData[name];
+  document.getElementById('damperTitle').textContent=d.title;
+  document.getElementById('damperDesc').textContent=d.desc;
+  document.getElementById('db-comfort').style.width=d.comfort+'%';
+  document.getElementById('db-contact').style.width=d.contact+'%';
+  document.getElementById('db-braking').style.width=d.braking+'%';
+  document.getElementById('db-wear').style.width=d.wear+'%';
+  var col=name==='good'?'#4ade80':name==='worn'?'#fb923c':name==='blown'?'#f87171':'#60a5fa';
+  ['db-comfort','db-contact'].forEach(function(id){document.getElementById(id).style.background=col;});
+  document.getElementById('damperFacts').innerHTML=d.facts.join('');
+  damperPhase=0; drawDamper(name);
+}
+
+function drawDamper(name){
+  var el=document.getElementById('damperCanvas'); if(!el)return;
+  var ctx=el.getContext('2d');
+  var W=el.width,H=el.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#1e293b'; ctx.fillRect(0,0,W,H);
+
+  var d=damperData[name]||damperData.good;
+  var cx=W/2, wheelY=H-40, bodyY=90;
+  var bounceAmp=d.bounces*18;
+
+  // Road
+  ctx.fillStyle='#334155'; ctx.fillRect(0,H-25,W,25);
+  ctx.strokeStyle='#475569'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,H-25); ctx.lineTo(W,H-25); ctx.stroke();
+
+  // Animated wheel position
+  var phase=damperPhase||0;
+  var wheelOffset=Math.sin(phase)*bounceAmp*Math.exp(-phase*0.3);
+  var wY=wheelY-30+Math.max(0,-wheelOffset);
+
+  // Tyre (wheel)
+  var tyreContact=wY>wheelY-32;
+  ctx.beginPath(); ctx.arc(cx,wY,30,0,Math.PI*2);
+  ctx.fillStyle=tyreContact?'#334155':'#1e293b';
+  ctx.strokeStyle=tyreContact?'#94a3b8':'#ef4444';
+  ctx.lineWidth=3; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx,wY,16,0,Math.PI*2);
+  ctx.fillStyle='#475569'; ctx.fill();
+
+  // Contact patch indicator
+  ctx.fillStyle=tyreContact?'rgba(74,222,128,0.3)':'rgba(239,68,68,0.2)';
+  ctx.fillRect(cx-22,H-25,44,8);
+  ctx.fillStyle=tyreContact?'#4ade80':'#ef4444';
+  ctx.font='8px sans-serif'; ctx.textAlign='center';
+  ctx.fillText(tyreContact?'CONTACT':'NO CONTACT',cx,H-17);
+
+  // Spring/damper
+  var springBot=wY-30, springTop=bodyY+30;
+  var springLen=springBot-springTop;
+  // Damper rod
+  ctx.strokeStyle=name==='blown'?'#ef4444':'#60a5fa';
+  ctx.lineWidth=4; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(cx,springTop); ctx.lineTo(cx,springBot); ctx.stroke();
+  // Spring coils
+  var coils=7, coilH=springLen/coils;
+  ctx.strokeStyle='#fbbf24'; ctx.lineWidth=2;
+  for(var i=0;i<coils;i++){
+    var y1=springTop+i*coilH, y2=y1+coilH*0.6;
+    ctx.beginPath(); ctx.moveTo(cx-14,y1); ctx.lineTo(cx+14,y2); ctx.stroke();
+  }
+
+  // Car body
+  ctx.fillStyle='#334155';
+  ctx.roundRect(cx-50,bodyY-20,100,40,6);
+  ctx.fill();
+  ctx.strokeStyle='#475569'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle='#94a3b8'; ctx.font='bold 10px sans-serif'; ctx.textAlign='center';
+  ctx.fillText('Vehicle body',cx,bodyY+4);
+
+  // Oil leak indicator for blown
+  if(name==='blown'){
+    ctx.fillStyle='rgba(239,68,68,0.5)';
+    for(var i=0;i<4;i++){
+      ctx.beginPath();
+      ctx.arc(cx+16+i*4,springTop+springLen*0.6+i*8,3,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.fillStyle='#ef4444'; ctx.font='8px sans-serif';
+    ctx.fillText('OIL LEAK',cx+32,springTop+springLen*0.6+10);
+  }
+
+  // Animate
+  if(phase<Math.PI*d.bounces*2.5){
+    damperPhase=(phase||0)+0.12;
+    requestAnimationFrame(function(){drawDamper(name);});
+  } else {
+    // Pause then restart
+    setTimeout(function(){damperPhase=0;drawDamper(name);},2000);
+  }
+}
+
+// ── TRUE / FALSE ──────────────────────────────────────────────────────────────
+var tfData=[
+  {s:'The MacPherson strut is the most common front suspension system on modern front-wheel drive cars.',ans:true,exp:'Correct. Its compact, simple design suits the transverse engine layout of most FWD cars.'},
+  {s:'A damper (shock absorber) is responsible for supporting the weight of the vehicle.',ans:false,exp:'False. The spring supports the vehicle\'s weight. The damper controls the rate at which the spring compresses and rebounds.'},
+  {s:'A worn damper will cause the vehicle to bounce repeatedly after hitting a bump.',ans:true,exp:'Correct. A worn damper loses its ability to control spring rebound — hence the bounce test as a diagnostic check.'},
+  {s:'Anti-roll bars increase body roll when cornering.',ans:false,exp:'False. Anti-roll bars REDUCE body roll by linking the left and right suspension, transferring load to resist the vehicle leaning in corners.'},
+  {s:'Air suspension can self-level the vehicle under load.',ans:true,exp:'Correct. The air pressure in the bellows is automatically adjusted to maintain the correct ride height regardless of load.'},
+  {s:'A broken coil spring will cause the vehicle to sit higher on the affected corner.',ans:false,exp:'False. A broken spring causes the vehicle to sit LOWER on the affected corner, as it can no longer support the vehicle\'s weight correctly.'},
+  {s:'Rubber suspension bushes should be inspected for cracking and distortion during a service.',ans:true,exp:'Correct. Cracked or distorted bushes allow excessive movement in suspension joints, causing noise and poor geometry.'},
+  {s:'Double wishbone suspension uses a combined spring and damper unit (strut) as the upper suspension link.',ans:false,exp:'False. That description applies to the MacPherson strut. Double wishbone uses separate upper and lower wishbones, with the spring and damper as separate components mounted between them.'},
+];
+var tfAnswered=new Array(tfData.length).fill(false),tfOk=0;
+
+function initTF(){
+  var c=document.getElementById('tfContainer'); c.innerHTML='';
+  tfData.forEach(function(item,i){
+    var card=document.createElement('div'); card.className='tf-card';
+    card.innerHTML='<div class="tf-stmt">'+(i+1)+'. '+item.s+'</div>'+
+      '<div class="tf-btns">'+
+      '<button class="tf-btn" onclick="answerTF('+i+',true)">True</button>'+
+      '<button class="tf-btn" onclick="answerTF('+i+',false)">False</button>'+
+      '</div><div id="tf-fb-'+i+'" class="tf-exp"></div>';
+    c.appendChild(card);
+  });
+}
+function answerTF(i,ans){
+  if(tfAnswered[i])return; tfAnswered[i]=true;
+  var item=tfData[i]; var ok=(ans===item.ans); if(ok)tfOk++;
+  var card=document.getElementById('tfContainer').children[i];
+  var btns=card.querySelectorAll('.tf-btn'); btns.forEach(function(b){b.disabled=true;});
+  if(item.ans===true)btns[0].classList.add('ok'); else btns[1].classList.add('ok');
+  if(!ok){if(ans===true)btns[0].classList.add('no'); else btns[1].classList.add('no');}
+  var fb=document.getElementById('tf-fb-'+i);
+  fb.className='tf-exp show '+(ok?'good':'bad');
+  fb.textContent=item.exp;
+  ST.tfScore=tfOk;
+  var done=tfAnswered.filter(Boolean).length;
+  document.getElementById('tfScore').textContent='Score: '+tfOk+' / '+done+' correct';
+}
+
+// ── FAULT FINDER ─────────────────────────────────────────────────────────────
+var faultData=[
+  {s:'A customer reports a loud clunking noise from the front of their car every time they go over a speed bump or pothole. The noise is worse when the steering wheel is turned. On inspection, a slight grease leak is visible at the bottom of the front nearside strut.',
+   opts:['Worn engine mounting','Worn or damaged lower ball joint — grease leak from the dust boot confirms damage to the joint, causing clunking on articulation','Broken front coil spring','Loose wheel nuts'],
+   ans:1,exp:'A clunking ball joint — especially one with a torn dust boot leaking grease — is a textbook fault. The noise worsens on steering input because the ball joint is being loaded. This is an MOT failure and a safety item.'},
+  {s:'After a service, a customer notices their car feels bouncy on the motorway and the steering wanders slightly. The vehicle dips sharply at the front when braking from speed. The tyres show a scalloping/cupping wear pattern.',
+   opts:['The tyres need replacing — the cupping caused the other symptoms','The front shock absorbers are worn and need replacing — all symptoms point to lack of damper control','The wheel alignment is incorrect — needs a four-wheel alignment check','The anti-roll bar drop links are broken'],
+   ans:1,exp:'Wandering, nose-dip under braking, bouncy motorway ride, and scalloped tyre wear are the four classic signs of worn front dampers. The cupping is caused by the tyre bouncing intermittently on the road surface.'},
+  {s:'A vehicle is presented for an MOT. During the inspection, the tester notices the car sits noticeably lower on the offside rear corner. No noise is reported. The tyre has adequate tread.',
+   opts:['Incorrect tyre pressure on that corner','A broken rear coil spring — the spring can no longer support the vehicle\'s weight on that corner','Worn rear damper','Loose rear wheel bearing'],
+   ans:1,exp:'A vehicle sitting lower on one corner with no associated noise points to a broken spring. The spring quietly loses its ability to support load rather than making a sudden noise. This is an MOT failure.'},
+  {s:'A customer\'s Range Rover has developed a fault where the rear of the vehicle drops to its lowest position overnight or when the engine is switched off. The ride is very stiff when first setting off.',
+   opts:['Worn rear shock absorbers','Rear coil springs have weakened','Air suspension compressor or solenoid valve fault — air is escaping from the system when the engine is off, allowing the bellows to deflate','Broken rear anti-roll bar'],
+   ans:2,exp:'A vehicle that sags overnight and then rises as the compressor works is a classic air suspension leak symptom. The compressor or solenoid valves are failing to hold pressure. The stiff ride on first setting off is because the system is running on deflated air springs until the compressor re-inflates them.'},
+  {s:'During an underside inspection on a ramp, a technician notices that the front nearside lower wishbone bush is cracked and distorted. The vehicle has 70,000 miles. The owner has no handling complaints.',
+   opts:['No action needed — bushes last the life of the vehicle','Note it as an advisory — it is not causing any symptoms yet','Recommend replacement as a priority — a distorted bush allows the wishbone geometry to shift under load, affecting alignment and potentially causing tyre wear and handling changes even before the owner notices','Only replace it when the owner notices a problem'],
+   ans:2,exp:'Cracked and distorted bushes should be replaced proactively. Even without symptoms, the bush is allowing the wishbone to move in ways it shouldn\'t — this affects camber and toe under load, leading to tyre wear and a gradual handling deterioration that the driver adapts to without noticing.'},
+  {s:'A car passes the MOT but is noted as having one damper with a light oil weep on the body. Three months later the owner returns and the weep has become a significant leak with oil running down the damper.',
+   opts:['The damper is now fine — oil on the outside means it is self-lubricating','The damper has now failed and must be replaced — significant oil loss means it has lost hydraulic fluid and can no longer function correctly. This is now an MOT failure item.','Clean the damper and retest next year','Only replace it if the bounce test fails'],
+   ans:1,exp:'A light weep at an MOT is typically an advisory. When that weep becomes a significant leak with oil running, the damper has lost hydraulic fluid and cannot function. At this point it is a failure item. Always replace dampers in axle pairs.'},
+];
+var faultAnswers=new Array(faultData.length).fill(null),faultOk=0;
+
+function initFaults(){
+  var c=document.getElementById('faultContainer'); c.innerHTML='';
+  faultData.forEach(function(item,fi){
+    var card=document.createElement('div'); card.className='fault-card';
+    var opts=item.opts.map(function(o,oi){
+      return '<button class="fault-opt" id="fo'+fi+'o'+oi+'" onclick="answerFault('+fi+','+oi+')">'+o+'</button>';
+    }).join('');
+    card.innerHTML='<div class="fault-scenario">Scenario '+(fi+1)+': '+item.s+'</div><div class="fault-opts">'+opts+'</div><div id="fo-fb-'+fi+'" class="fault-fb"></div>';
+    c.appendChild(card);
+  });
+}
+function answerFault(fi,oi){
+  if(faultAnswers[fi]!==null)return;
+  faultAnswers[fi]=oi; var item=faultData[fi]; var ok=(oi===item.ans); if(ok)faultOk++;
+  for(var i=0;i<item.opts.length;i++){
+    var btn=document.getElementById('fo'+fi+'o'+i); btn.disabled=true;
+    if(i===item.ans)btn.classList.add('correct');
+    else if(i===oi&&!ok)btn.classList.add('wrong');
+  }
+  var fb=document.getElementById('fo-fb-'+fi);
+  fb.className='fault-fb show '+(ok?'good':'bad');
+  fb.textContent=(ok?'Correct. ':'Not quite. ')+item.exp;
+  ST.faultScore=faultOk;
+  document.getElementById('faultScore').textContent='Score: '+faultOk+' / '+faultAnswers.filter(function(a){return a!==null;}).length+' correct';
+}
+
+// ── QUIZ ─────────────────────────────────────────────────────────────────────
+var quizData=[
+  {q:'What is the main purpose of a vehicle\'s suspension system?',
+   opts:['To steer the vehicle','To absorb road inputs and keep the tyres in contact with the road while supporting the vehicle\'s weight','To transmit engine power to the wheels','To slow the vehicle down'],
+   ans:1,exp:'Suspension serves three purposes: absorbing road shocks (comfort), keeping tyres in contact with the road (safety and grip), and supporting the vehicle\'s weight.'},
+  {q:'Which suspension type combines the coil spring and damper into a single unit that also acts as the upper suspension link?',
+   opts:['Double wishbone','Torsion beam','MacPherson strut','Multi-link'],
+   ans:2,exp:'The MacPherson strut is the defining feature — the combined spring/damper strut also acts as the upper suspension link, replacing the need for a separate upper wishbone.'},
+  {q:'What is the function of a damper (shock absorber)?',
+   opts:['To support the vehicle\'s weight','To reduce tyre wear','To control the rate at which the spring compresses and rebounds, preventing continued bouncing','To adjust wheel alignment'],
+   ans:2,exp:'The spring absorbs the bump; the damper controls how quickly the spring releases that energy. Without a damper, the vehicle would bounce repeatedly after every road input.'},
+  {q:'A bounce test is used to check which suspension component?',
+   opts:['Coil springs','Ball joints','Rubber bushes','Dampers (shock absorbers)'],
+   ans:3,exp:'The bounce test — pressing down firmly on each corner and releasing — is a quick check for damper condition. A good damper allows one rebound then settles. More than one bounce suggests a worn damper.'},
+  {q:'What does an anti-roll bar do?',
+   opts:['Prevents the vehicle from rolling over in a collision','Links the left and right suspension to resist body roll in corners by transferring load','Adjusts ride height automatically','Acts as a spring to support the vehicle\'s weight'],
+   ans:1,exp:'The anti-roll bar is a torsional spring connecting both sides of an axle. When one side compresses in a corner, the bar twists and pulls the other side up, reducing the lean of the body.'},
+  {q:'Which of the following is a symptom of a broken rear coil spring?',
+   opts:['Vibration at motorway speeds','The vehicle sitting noticeably lower on one corner with no loud noise','Steering pulling to one side under braking','Excessive tyre wear on the outer edges only'],
+   ans:1,exp:'A broken spring quietly loses its ability to support load — the vehicle simply sags on the affected corner. This is different from worn dampers which cause bouncing and noise.'},
+  {q:'Scalloping (cupping) tyre wear is most commonly caused by:',
+   opts:['Incorrect tyre pressure','Incorrect wheel alignment — specifically incorrect toe','Worn dampers causing the tyre to bounce intermittently on the road surface','Mixing radial and cross-ply tyres on the same axle'],
+   ans:2,exp:'Worn dampers allow the tyre to bounce off the road surface repeatedly. Each time it lands, it wears a slightly hollowed patch. This creates the scalloped or cupped appearance around the circumference.'},
+  {q:'Which suspension system uses multiple individual links (three or more) per wheel for the best geometry control?',
+   opts:['MacPherson strut','Torsion beam','Leaf spring','Multi-link'],
+   ans:3,exp:'Multi-link suspension uses three to five separate links per wheel. Each can be tuned independently to optimise camber, toe, and compliance — giving the best balance of handling and ride quality.'},
+  {q:'What is the role of a rubber suspension bush?',
+   opts:['To provide additional spring force','To lubricate the ball joint','To provide a flexible joint that isolates vibration and allows controlled movement within suspension links','To prevent corrosion on the subframe'],
+   ans:2,exp:'Rubber bushes sit inside suspension pivot points. They allow the controlled movement the suspension needs while isolating road noise and vibration from the cabin. When they crack or harden, geometry shifts and noise enters the cabin.'},
+  {q:'A vehicle with air suspension sits at its lowest position overnight and rises when the engine starts. What is the most likely cause?',
+   opts:['The coil springs have weakened overnight','An air suspension leak — the compressor or solenoid valves are not holding pressure when the system is inactive','The dampers have failed','The anti-roll bar has disconnected'],
+   ans:1,exp:'Air suspension relies on sealed pressure to maintain ride height. If the system deflates overnight, there is a leak — either at the air bellows, the solenoid valves, the pipework, or the compressor is failing to seal correctly.'},
+];
+var qAnswers=new Array(quizData.length).fill(null),qOk=0;
+
+function initQuiz(){
+  var c=document.getElementById('quizContainer'); c.innerHTML='';
+  quizData.forEach(function(item,qi){
+    var card=document.createElement('div'); card.className='q-card';
+    var opts=item.opts.map(function(o,oi){
+      return '<button class="q-opt" id="q'+qi+'o'+oi+'" onclick="answerQuiz('+qi+','+oi+')">'+o+'</button>';
+    }).join('');
+    card.innerHTML='<div class="q-num">Question '+(qi+1)+' of 10</div><div class="q-text">'+item.q+'</div><div class="q-opts">'+opts+'</div><div id="q-fb-'+qi+'" class="q-fb"></div>';
+    c.appendChild(card);
+  });
+}
+function answerQuiz(qi,oi){
+  if(qAnswers[qi]!==null)return;
+  qAnswers[qi]=oi; var item=quizData[qi]; var ok=(oi===item.ans); if(ok)qOk++;
+  for(var i=0;i<item.opts.length;i++){
+    var btn=document.getElementById('q'+qi+'o'+i); btn.disabled=true;
+    if(i===item.ans)btn.classList.add('correct');
+    else if(i===oi&&!ok)btn.classList.add('wrong');
+  }
+  var fb=document.getElementById('q-fb-'+qi);
+  fb.className='q-fb show '+(ok?'good':'bad');
+  fb.textContent=(ok?'Correct. ':'Not quite. ')+item.exp;
+  ST.quizScore=qOk;
+  var done=qAnswers.filter(function(a){return a!==null;}).length;
+  document.getElementById('quizScoreDisplay').textContent=qOk+' / '+done;
+  document.getElementById('quizProgressBar').style.width=Math.round((done/10)*100)+'%';
+}
+
+function saveReflect(){
+  document.getElementById('savedMsg').style.display='inline';
+  setTimeout(function(){document.getElementById('savedMsg').style.display='none';},2500);
+  document.getElementById('finalSummary').style.display='block';
+  document.getElementById('sumQuiz').textContent=ST.quizScore+'/10';
+  document.getElementById('sumFault').textContent=ST.faultScore+'/6';
+  document.getElementById('sumTF').textContent=ST.tfScore+'/8';
+  var total=ST.quizScore+ST.faultScore+ST.tfScore;
+  var max=24; var pct=Math.round((total/max)*100);
+  var msg=pct>=80?'Excellent work. You have a strong understanding of suspension types, components, and fault diagnosis.':
+          pct>=60?'Good effort. Revisit the system explorer and damper simulator for any areas you found tricky.':
+          'Keep going — work through the knowledge organiser again and retry the activities.';
+  var el=document.getElementById('sumFeedback');
+  el.className='sum-msg '+(pct>=80?'sum-great':pct>=60?'sum-mid':'sum-low');
+  el.textContent='Total: '+total+' / '+max+' ('+pct+'%). '+msg;
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+initTF(); initFaults(); initQuiz();
+window.addEventListener('load',function(){ drawDamper('good'); });
+</script>
+</body>
+</html>
